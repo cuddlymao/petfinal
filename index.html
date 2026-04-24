@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buddy - Your Interactive Dog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .dog-zone {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dog-avatar {
+            font-size: 120px;
+            animation: bobbing 3s ease-in-out infinite;
+            user-select: none;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        @keyframes bobbing {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .dog-avatar:hover {
+            animation: bobbing 2s ease-in-out infinite;
+        }
+
+        .dog-avatar.wag {
+            animation: wagging 0.4s ease-in-out infinite !important;
+        }
+
+        @keyframes wagging {
+            0% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+            100% { transform: rotate(-5deg); }
+        }
+
+        .dog-name {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .dog-mood {
+            font-size: 1.2em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .speech-bubble {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 1em;
+            color: #333;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            background: rgba(0, 0, 0, 0.1);
+            height: 8px;
+            border-radius: 10px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: white;
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            grid-column: 1 / -1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .input-section {
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-send {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .chat-history {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            animation: slideInMessage 0.3s ease;
+        }
+
+        @keyframes slideInMessage {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message-user {
+            background: #667eea;
+            color: white;
+            text-align: right;
+            margin-left: auto;
+            max-width: 80%;
+        }
+
+        .message-dog {
+            background: #e8f0ff;
+            color: #333;
+            text-align: left;
+            margin-right: auto;
+            max-width: 80%;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 20px;
+        }
+
+        .emoji-reaction {
+            font-size: 2em;
+            animation: bounce 0.6s ease;
+            position: absolute;
+            pointer-events: none;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-50px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .dog-zone {
+            position: relative;
+            overflow: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐕 Buddy</h1>
+            <p class="subtitle">Your Interactive Talking Dog</p>
+        </header>
+
+        <div class="dog-zone">
+            <div class="dog-avatar" id="dogAvatar">🐶</div>
+            <div class="dog-name" id="dogName">Buddy</div>
+            <div class="dog-mood" id="dogMood">😊 Happy</div>
+            <div class="speech-bubble" id="speechBubble">Click me and say hi! 👋</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-label">HAPPINESS</div>
+                <div class="stat-value" id="happinessValue">80</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="happinessBar" style="width: 80%"></div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">ENERGY</div>
+                <div class="stat-value" id="energyValue">70</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="energyBar" style="width: 70%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-secondary" onclick="petting()">🤚 Pet Me</button>
+            <button class="btn-secondary" onclick="playGame()">🎾 Play</button>
+            <button class="btn-secondary" onclick="feedDog()">🍖 Feed</button>
+            <button class="btn-secondary" onclick="restDog()">😴 Sleep</button>
+            <button class="btn-primary" onclick="startSpeechRecognition()">🎤 Talk to Me!</button>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="userInput" placeholder="Type something and press Enter...">
+                <button class="btn-send" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+        <div class="chat-history" id="chatHistory"></div>
+
+        <div class="footer">
+            <p>Double-click the dog to change its mood! 🎨</p>
+        </div>
+    </div>
+
+    <script>
+        // State variables
+        let happiness = 80;
+        let energy = 70;
+        let dogName = "Buddy";
+        let dogEmoji = "🐶";
+        let moodIndex = 0;
+        const moods = [
+            { emoji: "🐶", name: "Normal", responses: ["Woof! 🐕", "What's up?", "I'm here!"] },
+            { emoji: "😄", name: "Happy", responses: ["I love you! ❤️", "This is awesome!", "Yay! 🎉"] },
+            { emoji: "😴", name: "Sleepy", responses: ["...zzzzz 😴", "So tired...", "Can I nap?"] },
+            { emoji: "🤪", name: "Crazy", responses: ["ZOOMIES!!! 🚀", "LET'S GO!", "WOOF WOOF WOOF! 🐕💨"] }
+        ];
+
+        // DOM elements
+        const dogAvatar = document.getElementById("dogAvatar");
+        const speechBubble = document.getElementById("speechBubble");
+        const happinessValue = document.getElementById("happinessValue");
+        const energyValue = document.getElementById("energyValue");
+        const happinessBar = document.getElementById("happinessBar");
+        const energyBar = document.getElementById("energyBar");
+        const dogMood = document.getElementById("dogMood");
+        const chatHistory = document.getElementById("chatHistory");
+        const userInput = document.getElementById("userInput");
+
+        // Initialize
+        function updateUI() {
+            happinessValue.innerText = happiness;
+            energyValue.innerText = energy;
+            happinessBar.style.width = happiness + "%";
+            energyBar.style.width = energy + "%";
+            updateMood();
+        }
+
+        function updateMood() {
+            const mood = happiness > 80 ? 1 : happiness < 40 ? 2 : moodIndex;
+            dogAvatar.textContent = moods[mood].emoji;
+            dogMood.textContent = `${moods[mood].emoji} ${moods[mood].name}`;
+        }
+
+        function getMoodResponse() {
+            const mood = happiness > 80 ? 1 : happiness < 40 ? 2 : moodIndex;
+            const responses = moods[mood].responses;
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Interactions
+        function petting() {
+            happiness = Math.min(100, happiness + 10);
+            energy = Math.max(0, energy - 5);
+            speak("That feels nice! 😊");
+            dogAvatar.classList.add("wag");
+            setTimeout(() => dogAvatar.classList.remove("wag"), 600);
+            updateUI();
+        }
+
+        function playGame() {
+            if (energy < 20) {
+                speak("I'm too tired to play... 😴");
+                return;
+            }
+            happiness = Math.min(100, happiness + 15);
+            energy = Math.max(0, energy - 20);
+            speak("Fetch the ball! 🎾");
+            createEmojiReaction("🎾");
+            updateUI();
+        }
+
+        function feedDog() {
+            energy = Math.min(100, energy + 25);
+            happiness = Math.min(100, happiness + 5);
+            speak("Nom nom nom! Yummy! 🍖");
+            createEmojiReaction("🍖");
+            updateUI();
+        }
+
+        function restDog() {
+            energy = Math.min(100, energy + 40);
+            happiness = Math.max(0, happiness - 10);
+            speak("Thanks for the nap time... zzz 😴");
+            updateUI();
+        }
+
+        function speak(message) {
+            speechBubble.textContent = message;
+            speechBubble.style.animation = "none";
+            setTimeout(() => {
+                speechBubble.style.animation = "fadeIn 0.5s ease-out";
+            }, 10);
+        }
+
+        function createEmojiReaction(emoji) {
+            const reaction = document.createElement("div");
+            reaction.className = "emoji-reaction";
+            reaction.textContent = emoji;
+            reaction.style.left = Math.random() * 50 + "%";
+            dogAvatar.parentElement.appendChild(reaction);
+            setTimeout(() => reaction.remove(), 600);
+        }
+
+        // Advanced Chat functionality
+        let conversationMemory = [];
+        const maxMemory = 10;
+
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            addChatMessage(text, "user");
+            userInput.value = "";
+
+            happiness = Math.min(100, happiness + 5);
+            updateUI();
+
+            conversationMemory.push({ user: text, timestamp: Date.now() });
+            if (conversationMemory.length > maxMemory) conversationMemory.shift();
+
+            setTimeout(() => {
+                let response = generateSmartResponse(text.toLowerCase());
+                speak(response);
+                addChatMessage(response, "dog");
+            }, 500 + Math.random() * 500);
+        }
+
+        function addChatMessage(text, sender) {
+            const msg = document.createElement("div");
+            msg.className = `chat-message message-${sender}`;
+            msg.textContent = text;
+            chatHistory.appendChild(msg);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        // Enhanced response generation with context
+        function generateSmartResponse(text) {
+            const intent = detectIntent(text);
+            const emotionalState = getEmotionalContext();
+            const personalityMode = moods[moodIndex];
+
+            // Apply personality filter first
+            const personalityResponse = getPersonalityResponse(text, personalityMode);
+            if (personalityResponse) {
+                return personalityResponse;
+            }
+
+            // Check for greeting
+            if (intent.isGreeting) {
+                return greetingResponses[emotionalState][Math.floor(Math.random() * greetingResponses[emotionalState].length)];
+            }
+
+            // Check for play request
+            if (intent.isPlayRequest) {
+                if (energy < 20) {
+                    return lowEnergyResponses[Math.floor(Math.random() * lowEnergyResponses.length)];
+                }
+                playGame();
+                return playResponses[Math.floor(Math.random() * playResponses.length)];
+            }
+
+            // Check for affection
+            if (intent.isAffection) {
+                happiness = Math.min(100, happiness + 10);
+                updateUI();
+                return affectionResponses[emotionalState][Math.floor(Math.random() * affectionResponses[emotionalState].length)];
+            }
+
+            // Check for questions about state
+            if (intent.isStateQuestion) {
+                return generateStateResponse();
+            }
+
+            // Check for commands/activities
+            if (intent.isActivityRequest) {
+                return handleActivityRequest(intent.activity);
+            }
+
+            // Check for negative sentiment
+            if (intent.isSad) {
+                happiness = Math.max(0, happiness - 5);
+                updateUI();
+                return comfortResponses[Math.floor(Math.random() * comfortResponses.length)];
+            }
+
+            // Check for jokes/fun
+            if (intent.isFun) {
+                return jokeResponses[Math.floor(Math.random() * jokeResponses.length)];
+            }
+
+            // Default contextual response
+            return getContextualResponse(text, emotionalState);
+        }
+
+        // Personality-based responses
+        function getPersonalityResponse(text, personality) {
+            const moodName = personality.name;
+            
+            if (moodName === "Crazy") {
+                const crazySensitivity = 0.4; // 40% chance to trigger crazy mode
+                if (Math.random() < crazySensitivity) {
+                    const crazyResponses = [
+                        "WOOF WOOF WOOF!!! 🚀🐕💨",
+                        "ZOOMIES!!! EVERYWHERE!!! 🌪️",
+                        "LET'S GO GO GO!!! 🎉🎊",
+                        "WHAT WHAT WHAT?! SO HYPED! 🤪",
+                        "CAN'T SIT STILL! TOO MUCH ENERGY! ⚡",
+                        "YES YES YES YESSS! 🎾🎾🎾",
+                        "I'M POWERED UP! LET'S DOOO IT! 💪"
+                    ];
+                    return crazyResponses[Math.floor(Math.random() * crazyResponses.length)];
+                }
+            }
+
+            if (moodName === "Sleepy") {
+                const sleepySensitivity = 0.5;
+                if (Math.random() < sleepySensitivity) {
+                    const sleepyResponses = [
+                        "...zzz... wha...? 😴",
+                        "So sleepy... can we talk later...? 💤",
+                        "...huh? ...yeah... 😴",
+                        "Woof... so tired... 😴💤",
+                        "...zzzzz... did you say something...? 🛌"
+                    ];
+                    return sleepyResponses[Math.floor(Math.random() * sleepyResponses.length)];
+                }
+            }
+
+            return null; // No personality override
+        }
+
+        // Intent detection system
+        function detectIntent(text) {
+            const intent = {
+                isGreeting: false,
+                isPlayRequest: false,
+                isAffection: false,
+                isStateQuestion: false,
+                isActivityRequest: false,
+                activity: null,
+                isSad: false,
+                isFun: false
+            };
+
+            // Greeting patterns
+            const greetingPatterns = [/^(hey|hi|hello|hey buddy|woof|yo|sup|greetings)/i];
+            intent.isGreeting = greetingPatterns.some(p => p.test(text));
+
+            // Play patterns
+            const playPatterns = [/play|ball|fetch|game|fun|chase|run|zoom|chase me|let.?s play/i];
+            intent.isPlayRequest = playPatterns.some(p => p.test(text));
+
+            // Affection patterns
+            const affectionPatterns = [/love you|hug|cuddle|kiss|pet|scratch|best|awesome|cool|awesome|great/i];
+            intent.isAffection = affectionPatterns.some(p => p.test(text));
+
+            // State question patterns
+            const statePatterns = [/how are you|how do you feel|what.?s up|how.?s it|status/i];
+            intent.isStateQuestion = statePatterns.some(p => p.test(text));
+
+            // Activity patterns
+            if (/sleep|rest|nap|tired|bed|zzz/i.test(text)) {
+                intent.isActivityRequest = true;
+                intent.activity = "sleep";
+            } else if (/eat|food|hungry|snack|treat|nom/i.test(text)) {
+                intent.isActivityRequest = true;
+                intent.activity = "eat";
+            }
+
+            // Sad patterns
+            const sadPatterns = [/sad|lonely|bad day|hurt|sad/i];
+            intent.isSad = sadPatterns.some(p => p.test(text));
+
+            // Fun patterns
+            const funPatterns = [/joke|funny|laugh|haha|lol|silly|goofy/i];
+            intent.isFun = funPatterns.some(p => p.test(text));
+
+            return intent;
+        }
+
+        // Response libraries organized by emotion
+        const greetingResponses = {
+            happy: [
+                "Hey buddy! So happy to see you! 🐕❤️",
+                "Hi! You made my day! 😄",
+                "Woof! I was hoping you'd come! 🎉",
+                "Hey friend! Let's have an adventure! 🚀",
+                "So good to see you! What's up? 👋"
+            ],
+            neutral: [
+                "Hey there! What's going on?",
+                "Hi! How's your day?",
+                "Woof! Nice to see you.",
+                "Hey! What can I do for you?",
+                "Hello! What's new?"
+            ],
+            sad: [
+                "...hi 😢",
+                "Oh, hey... nice to see someone...",
+                "Hello... I miss you...",
+                "Hi... I'm lonely without you...",
+                "Hey... you came back to me? 🥺"
+            ]
+        };
+
+        const playResponses = [
+            "YES YES YES! 🎾🐕 LET'S GO!",
+            "Fetch the ball! This is the best day! 🎾",
+            "I LOVE PLAYING! Let's go! 🚀",
+            "You read my mind! 🎉",
+            "ZOOMIES TIME! 🐕💨",
+            "Play? My favorite word! 🎾❤️"
+        ];
+
+        const affectionResponses = {
+            happy: [
+                "I love you too! 🐕❤️ You're the best!",
+                "You're the most amazing human! 💕",
+                "Best friends forever! 🐾",
+                "Your hugs are the best! 🤗",
+                "I'm so lucky to have you! ❤️"
+            ],
+            neutral: [
+                "You're pretty cool too! 😊",
+                "Thanks! That means a lot.",
+                "Aw, thanks buddy! 🐕",
+                "You're great! I appreciate it.",
+                "That's nice! 😌"
+            ],
+            sad: [
+                "Really? Even when I'm sad? 🥺❤️",
+                "That helps... thank you...",
+                "You care about me? 😢",
+                "I needed that... thank you friend...",
+                "You make me feel better... 🐾"
+            ]
+        };
+
+        const lowEnergyResponses = [
+            "I'm too tired to play right now... 😴",
+            "Can we rest first? I need a nap... 💤",
+            "Woof... so sleepy... maybe later?",
+            "I can barely keep my eyes open... 😴",
+            "Energy is low, buddy... need to recharge..."
+        ];
+
+        const comfortResponses = [
+            "Hey, I'm here for you! 🐾❤️",
+            "Don't be sad! We can have fun together! 😊",
+            "I'll make you feel better! 🐕",
+            "Cheer up! Things will get better! 💪",
+            "You've got me! We'll get through this! ❤️"
+        ];
+
+        const jokeResponses = [
+            "Why did the dog go to the bank? To get his bones! 🦴😂",
+            "What do you call a dog magician? A Labracadabrador! 🎩✨",
+            "I'm ruff around the edges but I have a good bark-ity! 🐕",
+            "I'd tell you a joke, but I'm afraid you won't find it... ruff! 😄",
+            "Wanna hear a joke? Nevermind, it's too fur-ny! 🐾"
+        ];
+
+        function getEmotionalContext() {
+            if (happiness > 75) return "happy";
+            if (happiness < 40) return "sad";
+            return "neutral";
+        }
+
+        function generateStateResponse() {
+            const energyStatus = energy > 70 ? "energetic" : energy > 40 ? "okay" : "tired";
+            const happinessStatus = happiness > 75 ? "super happy" : happiness > 50 ? "feeling good" : "a bit down";
+
+            const responses = [
+                `I'm feeling ${happinessStatus} and ${energyStatus}! 🐕`,
+                `My happiness is ${happiness}% and energy is ${energy}%! 📊`,
+                `I'm ${happinessStatus} right now! My energy: ${energy}% ⚡`,
+                `Happiness: ${happiness}%, Energy: ${energy}%. I'm ${energyStatus}! 🌟`
+            ];
+
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function handleActivityRequest(activity) {
+            if (activity === "sleep") {
+                restDog();
+                return "Great idea! Time for nap time! 😴💤";
+            } else if (activity === "eat") {
+                feedDog();
+                return "Yum! Nom nom nom! 🍖😋";
+            }
+            return getMoodResponse();
+        }
+
+        function getContextualResponse(text, emotionalState) {
+            const responses = {
+                happy: [
+                    "That sounds amazing! 🎉",
+                    "I love that idea! ❤️",
+                    "Tell me more! I'm interested! 👂",
+                    "That's awesome! 😄",
+                    "Really? That's great! 🌟"
+                ],
+                neutral: [
+                    "Interesting... 🤔",
+                    "I see what you mean...",
+                    "That's something to think about... 💭",
+                    "Got it! 👍",
+                    "Makes sense! 😊"
+                ],
+                sad: [
+                    "Hmm... I'm listening... 👂",
+                    "Tell me more about that...",
+                    "I understand... 🥺",
+                    "Yeah... I hear you...",
+                    "That sounds important... 💭"
+                ]
+            };
+
+            const moodResponses = responses[emotionalState];
+            return moodResponses[Math.floor(Math.random() * moodResponses.length)];
+        }
+
+        // Speech recognition
+        function startSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Speech recognition not supported in this browser. Type instead!");
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.start();
+            speak("I'm listening... 👂");
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                userInput.value = transcript;
+                sendMessage();
+            };
+
+            recognition.onerror = () => {
+                speak("Sorry, I didn't hear that! 🤔");
+            };
+        }
+
+        // Double-click to change mood
+        dogAvatar.addEventListener("dblclick", () => {
+            moodIndex = (moodIndex + 1) % moods.length;
+            dogAvatar.style.animation = "none";
+            setTimeout(() => {
+                dogAvatar.style.animation = "bobbing 3s ease-in-out infinite";
+            }, 10);
+            speak(`Now I'm ${moods[moodIndex].name}! ${moods[moodIndex].emoji}`);
+            updateUI();
+        });
+
+        // Enter key to send message
+        userInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") sendMessage();
+        });
+
+        // Natural mood changes over time
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                happiness = Math.max(0, happiness - 2);
+                energy = Math.max(0, energy - 1);
+                updateUI();
+            }
+        }, 5000);
+
+        // Initial setup
+        updateUI();
+        speak("Hi there! I'm Buddy! 🐶");
+    </script>
+</body>
+</html>
